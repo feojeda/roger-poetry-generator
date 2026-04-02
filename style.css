@@ -1,0 +1,510 @@
+/* Variables y reset */
+:root {
+    --primary-color: #ff6b8b;
+    --secondary-color: #4ecdc4;
+    --math-color: #45b7d1;
+    --romance-color: #ff8e8e;
+    --neighbor-color: #96ceb4;
+    --reggaeton-color: #feca57;
+    --dark-color: #2d3436;
+    --light-color: #f9f9f9;
+    --gray-color: #636e72;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --border-radius: 15px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: var(--dark-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, var(--primary-color), var(--romance-color));
+    color: white;
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.header-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin-bottom: 1.5rem;
+}
+
+.theme-tags {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 1.5rem;
+}
+
+.tag {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 15px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Main content */
+.generator-section {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+}
+
+.counter-display {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 2rem;
+}
+
+.counter-box {
+    background: linear-gradient(135deg, var(--math-color), var(--secondary-color));
+    color: white;
+    padding: 1.2rem 1.8rem;
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 250px;
+    box-shadow: 0 5px 15px rgba(69, 183, 209, 0.3);
+}
+
+.counter-box i {
+    font-size: 1.8rem;
+}
+
+.counter-box span {
+    font-size: 1.1rem;
+}
+
+.counter-box strong {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* Poem display */
+.poem-display {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 2px dashed var(--primary-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.poem-display::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--math-color), var(--reggaeton-color));
+}
+
+.placeholder-poem {
+    text-align: center;
+    color: var(--gray-color);
+}
+
+.poem-line {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    color: var(--dark-color);
+    position: relative;
+}
+
+.poem-line i.fa-quote-left {
+    color: var(--primary-color);
+    margin-right: 10px;
+}
+
+.poem-line i.fa-quote-right {
+    color: var(--primary-color);
+    margin-left: 10px;
+}
+
+.equation {
+    font-family: 'Courier New', monospace;
+    font-size: 2rem;
+    color: var(--math-color);
+    font-weight: bold;
+    margin-top: 1rem;
+}
+
+/* Generated poem styles */
+.generated-poem {
+    width: 100%;
+}
+
+.poem-verse {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+    padding-left: 1.5rem;
+    border-left: 3px solid var(--primary-color);
+    animation: fadeIn 0.5s ease;
+}
+
+.poem-verse.math {
+    border-left-color: var(--math-color);
+    color: var(--math-color);
+}
+
+.poem-verse.romance {
+    border-left-color: var(--romance-color);
+    color: var(--romance-color);
+}
+
+.poem-verse.neighbor {
+    border-left-color: var(--neighbor-color);
+    color: var(--neighbor-color);
+}
+
+.poem-verse.reggaeton {
+    border-left-color: var(--reggaeton-color);
+    color: var(--reggaeton-color);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.generate-btn {
+    background: linear-gradient(135deg, var(--primary-color), var(--romance-color));
+    color: white;
+    border: none;
+    padding: 1.5rem 3rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 10px 20px rgba(255, 107, 139, 0.3);
+}
+
+.generate-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(255, 107, 139, 0.4);
+}
+
+.generate-btn:active {
+    transform: translateY(-2px);
+}
+
+.secondary-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.action-btn {
+    background: white;
+    color: var(--dark-color);
+    border: 2px solid var(--secondary-color);
+    padding: 0.8rem 1.5rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.action-btn:hover {
+    background: var(--secondary-color);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* Inspiration */
+.inspiration {
+    background: linear-gradient(135deg, #fff9db, #ffeaa7);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    border-left: 5px solid var(--reggaeton-color);
+}
+
+.inspiration h3 {
+    color: var(--dark-color);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.inspiration h3 i {
+    color: var(--reggaeton-color);
+}
+
+#inspiration-text {
+    font-style: italic;
+    font-size: 1.1rem;
+}
+
+/* About section */
+.about-section {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+}
+
+.about-section h2 {
+    color: var(--dark-color);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.about-section h2 i {
+    color: var(--secondary-color);
+}
+
+.about-section ul {
+    margin: 1.5rem 0;
+    padding-left: 1.5rem;
+}
+
+.about-section li {
+    margin-bottom: 0.8rem;
+    position: relative;
+}
+
+.about-section li::before {
+    content: "✓";
+    color: var(--secondary-color);
+    font-weight: bold;
+    position: absolute;
+    left: -1.5rem;
+}
+
+.disclaimer {
+    background: #fff5f5;
+    border-left: 4px solid var(--primary-color);
+    padding: 1rem;
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    margin-top: 1.5rem;
+}
+
+.disclaimer i {
+    color: var(--primary-color);
+    margin-right: 10px;
+}
+
+/* Footer */
+footer {
+    background: var(--dark-color);
+    color: white;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.footer-content p {
+    margin-bottom: 1rem;
+    opacity: 0.8;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.footer-link {
+    color: var(--secondary-color);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.footer-link:hover {
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Notification */
+.notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--secondary-color);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: var(--transition);
+    z-index: 1000;
+}
+
+.notification.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .header-content h1 {
+        font-size: 2rem;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .counter-display {
+        flex-direction: column;
+    }
+    
+    .counter-box {
+        min-width: 100%;
+    }
+    
+    .poem-line {
+        font-size: 1.4rem;
+    }
+    
+    .equation {
+        font-size: 1.5rem;
+    }
+    
+    .generate-btn {
+        padding: 1.2rem 2rem;
+        font-size: 1.3rem;
+    }
+    
+    .secondary-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .action-btn {
+        justify-content: center;
+    }
+    
+    .footer-links {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    header, .generator-section, .about-section {
+        padding: 1.5rem;
+    }
+    
+    .header-content h1 {
+        font-size: 1.7rem;
+    }
+    
+    .poem-display {
+        padding: 1.5rem;
+        min-height: 250px;
+    }
+    
+    .poem-verse {
+        font-size: 1.3rem;
+    }
+}
+
+/* Animation for new poem */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+.new-poem {
+    animation: pulse 0.5s ease;
+}
+
+/* Math symbols styling */
+.math-symbol {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    color: var(--math-color);
+}
+
+.heart-symbol {
+    color: var(--romance-color);
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
